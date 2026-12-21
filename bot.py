@@ -7,8 +7,8 @@ GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 
 bot = telebot.TeleBot(TOKEN)
 
-# Model yang paling stabil di semua API Key gratis
-MODEL = "gemini-1.5-flash"
+# Model terbaru yang masih aktif di 2026
+MODEL = "gemini-2.5-flash"
 
 def tanya_gemini(pesan):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={GEMINI_KEY}"
@@ -22,7 +22,6 @@ def tanya_gemini(pesan):
         res = r.json()
         print("GEMINI RESPONSE:", res)
 
-        # Kalau ada error dari Google, tampilin error aslinya
         if "error" in res:
             return f"Error Gemini: {res['error'].get('message', res['error'])}"
 

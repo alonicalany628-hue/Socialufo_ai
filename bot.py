@@ -8,7 +8,7 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text
     if not text: return
     try:
-        url = f"https://text.pollinations.ai/{requests.utils.quote(text)}?model=openai"
+        url = f"https://text.pollinations.ai/{requests.utils.quote(text)}?model=llama"
         r = requests.get(url, timeout=30)
         reply = r.text.strip()[:4000] if r.text else "Coba lagi deh."
     except:

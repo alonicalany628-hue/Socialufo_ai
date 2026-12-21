@@ -7,8 +7,8 @@ GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 
 bot = telebot.TeleBot(TOKEN)
 
-# Model terbaru yang masih aktif di 2026
-MODEL = "gemini-2.5-flash"
+# Model terbaru Desember 2026, yang disuruh Google langsung
+MODEL = "gemini-3.5-flash-lite"
 
 def tanya_gemini(pesan):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={GEMINI_KEY}"
@@ -37,7 +37,7 @@ def start(m):
 @bot.message_handler(func=lambda m: True)
 def jawab(m):
     if not GEMINI_KEY:
-        bot.reply_to(m, "GEMINI_API_KEY belum di setting di FadeHost!")
+        bot.reply_to(m, "GEMINI_API_KEY belum di setting di Railway!")
         return
     balasan = tanya_gemini(m.text)
     bot.reply_to(m, balasan)
